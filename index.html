@@ -1,0 +1,557 @@
+<!doctype html><html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes"><title>Road to Greatness</title>
+<link rel="apple-touch-icon" href="icon.png"><link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#a13c22">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css">
+<style>
+:root{--bg:#f3e6d3;--card:#fffaf2;--line:#e6cfb2;--ink:#3a1d14;--mut:#80614f;--sea:#a13c22;--sun:#c28a55;--ok:#8a6246;--run:#8f3420;--gym:#c28a55;--calis:#8a6246;--cardio:#b3542d;--sport:#55639c;--steps:#5f7046;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:15px/1.45 Inter,-apple-system,sans-serif;background:var(--bg);color:var(--ink);padding:0 0 92px}
+main{max-width:520px;margin:auto}
+h1{font-size:22px;font-weight:800;letter-spacing:-.4px;margin:0;padding:14px 16px 8px;color:#8f3420}
+h2{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;margin:0 0 10px;color:var(--sea)}
+h3{margin:6px 0;font-size:17px}
+section{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin:12px 14px;box-shadow:0 2px 12px #a13c2214}
+input,select,textarea,button{font:inherit;width:100%;padding:12px;margin:4px 0;border-radius:10px;border:1px solid var(--line);background:#fbf3e7;color:var(--ink)}
+input:focus,select:focus{outline:0;border-color:var(--sea)}
+button{background:var(--sea);border:0;color:#fff;font-weight:700;cursor:pointer;transition:transform .08s}
+button:active{transform:scale(.97)}
+small,.m{color:var(--mut)}
+label{display:block;min-width:0;margin-bottom:6px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;border-bottom:1px solid var(--line)}
+.row button,.sm{width:auto;margin:0;padding:6px 12px}
+.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 8px}
+.chips button{width:auto;flex:none;border-radius:20px;padding:7px 14px;background:#f3e2cc;color:var(--ink);margin:0}
+.chips button.on{background:var(--sea);color:#fff!important}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tile{min-height:108px;text-align:left;background:#fffaf2;border:1px solid var(--line);color:var(--ink);padding:14px;margin:0;border-radius:14px;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.tile span{font-size:28px;display:block}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(68px,1fr));gap:6px;margin:8px 0}
+.stats>div{background:#fffaf2;border:1px solid var(--line);border-radius:12px;padding:8px 4px;text-align:center}
+.stats b,.num{display:block;font-weight:800;font-size:17px}
+.num{font-size:48px;line-height:1;color:var(--sea)}
+.rings{display:flex;justify-content:space-around;text-align:center;gap:6px}
+.ring{width:92px;height:92px;border-radius:50%;display:grid;place-items:center;margin:auto}
+.ring i{width:76px;height:76px;border-radius:50%;background:var(--card);display:grid;place-items:center;font-weight:800;font-size:20px;font-style:normal}
+.week{display:flex;justify-content:space-between;text-align:center;margin-top:12px}
+.week span{width:36px;height:36px;border-radius:50%;background:#f3e2cc;display:grid;place-items:center}
+.week .on{background:var(--sea);color:#fff!important}
+.head{display:flex;justify-content:space-between;align-items:center;padding:14px 16px}
+.head h1{padding:0}
+.bar{height:8px;border-radius:5px;background:#e6cfb2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--sea)}
+#top{position:sticky;top:0;z-index:400;display:flex;justify-content:space-between;align-items:center;font-weight:800;background:#a13c22;color:#fff;border-bottom:1px solid #a13c22;padding:calc(8px + env(safe-area-inset-top)) 16px 8px}
+#top i{display:inline-block;width:10px;height:10px;border-radius:50%;background:#f3e6d3;margin-right:8px}
+#top button{color:#fff;border-color:#f3e6d3aa;background:transparent;width:auto;margin:0}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:#fbf5ec;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));z-index:500}
+nav button{background:none;color:var(--mut);font-size:11px;padding:4px 0;margin:0;position:relative;flex:1}
+nav button.on{color:var(--sea)}
+nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hero{margin:12px 14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:16px}
+.hero b{font-weight:800;font-size:20px;display:block}
+.badges{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;font-size:12px}
+.badges span{font-size:30px;display:block}
+.off{opacity:.3;filter:grayscale(1)}
+#sheet{position:fixed;inset:0;z-index:600;background:#000a;display:flex;align-items:flex-end}
+#sheet>div{background:var(--card);width:100%;max-width:520px;margin:auto auto 0;border-radius:18px 18px 0 0;padding:18px 18px 30px;max-height:88vh;overflow:auto}
+#live{position:fixed;inset:0;z-index:650;background:var(--bg);display:flex;flex-direction:column}
+#map{flex:1;min-height:38vh}
+#live>div:last-child{padding:12px 16px 24px}
+#pop,#tut,#splash{position:fixed;inset:0;z-index:900;background:var(--bg);display:grid;place-content:center;text-align:center;padding:30px}
+#splash span,#pop span{font-size:68px}
+[hidden]{display:none!important}
+.kpi-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.kpi{background:#fffaf2;border:1px solid var(--line);border-radius:13px;padding:12px;min-width:0}
+.kpi b{display:block;font-size:19px}
+.kpi small{display:block;margin-bottom:4px}
+.progress-track{height:8px;background:#f3e2cc;border-radius:20px;overflow:hidden;margin:7px 0 3px}
+.progress-track>i{display:block;height:100%;border-radius:20px;background:var(--sea)}
+.equipment-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+.equipment-option{display:flex;align-items:center;gap:8px;padding:9px;background:#fffaf2;border:1px solid var(--line);border-radius:10px;font-size:13px;margin:0;cursor:pointer}
+.equipment-option input{width:18px;height:18px;margin:0;accent-color:var(--sea)}
+.equipment-option.on{background:#f7e0d2;border-color:var(--sea)}
+.recommend-card{border:1px solid #d9a08c;background:linear-gradient(145deg,#f7e0d2,#fffaf2);border-radius:15px;padding:15px;margin:0 14px 10px}
+.recommend-card .rec-kicker{color:var(--sea);font-size:11px;text-transform:uppercase;letter-spacing:.8px;font-weight:800}
+.recommend-actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.activity-delete{width:auto;margin:0;padding:6px 10px;background:#f7e0d2;color:#8f3420;border:1px solid #d9a08c;font-size:12px}
+.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.cal-head button{width:38px;margin:0;padding:7px}
+.cal-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;text-align:center}
+.cal-weekday{font-size:11px;color:var(--mut);padding:3px 0}
+.cal-day{display:flex;flex-direction:column;align-items:center;gap:4px;min-height:48px;padding:6px 2px;margin:0;border:1px solid transparent;background:#fffaf2;color:var(--ink);border-radius:10px;font-size:13px}
+.cal-day.empty{visibility:hidden}
+.cal-day.today{border-color:var(--sun)}
+.cal-day.selected{background:#f7e0d2;border-color:var(--sea)}
+.cal-dot{width:5px;height:5px;border-radius:50%;display:inline-block}
+.cal-dot.run{background:var(--run)}.cal-dot.gym{background:var(--gym)}.cal-dot.calis{background:var(--calis)}.cal-dot.cardio{background:var(--cardio)}.cal-dot.sport{background:var(--sport)}.cal-dot.steps{background:var(--steps)}
+.cal-legend{display:flex;flex-wrap:wrap;gap:10px 14px;margin:10px 0;font-size:11px;color:var(--mut)}
+.cal-legend span{display:flex;align-items:center;gap:5px}
+.cal-detail{background:#fffaf2;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.settings-wrap{margin:12px 14px;padding:0!important;overflow:hidden}
+.settings-wrap details>summary{cursor:pointer;list-style:none;padding:16px;font-weight:800;display:flex;justify-content:space-between;align-items:center}
+.settings-wrap details>summary:after{content:'＋';color:var(--sun)}
+.settings-wrap details[open]>summary:after{content:'−'}
+.settings-inner>section{margin:8px 12px}
+#toast{position:fixed;left:12px;right:12px;bottom:calc(78px + env(safe-area-inset-bottom));z-index:1000;max-width:500px;margin:auto;padding:12px 14px;border:1px solid #d9a08c;border-radius:13px;background:#f7e0d2;color:var(--ink);box-shadow:0 10px 35px #0004;display:none;align-items:center;justify-content:space-between;gap:10px;font-size:13px}
+#toast button{width:auto;margin:0;padding:7px 12px}
+#rest{position:sticky;bottom:76px;z-index:300;text-align:center}
+#rest b{display:inline-block;background:var(--sea);color:#fff;border-radius:99px;padding:6px 20px;font-size:20px}
+#rest b:empty{display:none}
+/* Onboarding Slides */
+.ob-wrap{min-height:100vh;display:flex;flex-direction:column;justify-content:space-between;padding:24px 16px 32px;max-width:520px;margin:auto}
+.ob-progress{display:flex;gap:6px;margin-bottom:18px}
+.ob-progress i{flex:1;height:5px;border-radius:9px;background:#e6cfb2}
+.ob-progress i.on{background:var(--sea)}
+.ob-card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 6px 24px #a13c2212}
+.ob-card h1{padding:0;margin:0 0 6px;font-size:24px}
+.ob-opt{display:flex;align-items:center;gap:12px;text-align:left;background:#fbf3e7;border:1.5px solid var(--line);color:var(--ink);padding:12px 14px;border-radius:14px;margin:7px 0;font-weight:600}
+.ob-opt span{font-size:24px;flex:none}
+.ob-opt.on{background:#f7e0d2;border-color:var(--sea);color:#3a1d14}
+.ob-nav{display:flex;gap:10px;margin-top:16px}
+.sport-list{max-height:52vh;overflow-y:auto;display:flex;flex-direction:column;gap:6px}
+.sport-item{display:flex;justify-content:space-between;align-items:center;text-align:left;background:#fffaf2;border:1px solid var(--line);color:var(--ink);padding:11px 12px;border-radius:12px;margin:0}
+.sport-item.on{background:#f7e0d2;border-color:var(--sea)}
+.toggle-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+.toggle-row input{width:22px;height:22px;margin:0;accent-color:var(--sea)}
+</style></head><body>
+<header id="top" hidden></header>
+<main><header id="hero"></header><div id="app"></div></main>
+<div id="sheet" hidden></div>
+<div id="live" hidden></div>
+<div id="splash" hidden></div>
+<div id="pop" hidden onclick="this.hidden=true"></div>
+<nav id="nav" hidden></nav>
+
+<script src="https://cdn.jsdelivr.net/npm/html5-qrcode@2.3.8/html5-qrcode.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+const appEl=document.getElementById('app');
+const heroEl=document.getElementById('hero');
+const navEl=document.getElementById('nav');
+const topEl=document.getElementById('top');
+const KEY='mitableta';
+
+const DEF={
+  ok:0, tut:0, events:[], skip:{}, schedule:[], dietPlan:[], adj:0,
+  p:{
+    nombre:'', edad:20, alt:175, peso:75, meta:70, def:400, dias:4, lang:'es',
+    waterGoal:2000, equipment:[], dietStyle:'omni',
+    bodyType:'normal', goal:'fit', experience:'intermediate', why:'health', mainSport:'Ninguno',
+    modules:{nutrition:true, run:true, gym:true, calis:true, cardio:true, sport:true}
+  },
+  d:{}, fav:[], act:[], chat:[], chats:[], plan:[], myEx:[], uid:''
+};
+
+let S=structuredClone(DEF);
+try{
+  const raw=JSON.parse(localStorage.getItem(KEY));
+  if(raw&&typeof raw==='object'){
+    S={...structuredClone(DEF),...raw,p:{...DEF.p,...(raw.p||{}),modules:{...DEF.p.modules,...(raw.p?.modules||{})}}};
+  }
+}catch(e){}
+
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('No se pudo guardar')}};
+const locale=()=>S.p?.lang==='en'?'en':S.p?.lang==='fr'?'fr':'es';
+const Z=(es,fr,en)=>({fr,en})[locale()]||es;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&','<':'<','>':'>','"':'"',"'":'''}[c]));
+const key=(t=new Date())=>t.getFullYear()+'-'+String(t.getMonth()+1).padStart(2,'0')+'-'+String(t.getDate()).padStart(2,'0');
+const parseLocalDate=k=>{const[y,m,d]=String(k||'').split('-').map(Number);return new Date(y||1970,(m||1)-1,d||1)};
+const daysSince=k=>(Date.now()-parseLocalDate(k).getTime())/864e5;
+const addDays=(k,n)=>{const d=parseLocalDate(k);d.setDate(d.getDate()+n);return key(d)};
+const day=k=>S.d[k]||(S.d[k]={pasos:0,food:[],gym:[],run:[],water:[]});
+const peso=()=>{const k=Object.keys(S.d).filter(k=>S.d[k]?.peso).sort().pop();return k?S.d[k].peso:S.p.peso};
+const val=id=>document.getElementById(id)?.value?.trim()||'';
+const num=id=>Math.max(0,parseFloat(val(id).replace(',','.'))||0);
+const box=(t,h)=>`<section><h2>${t}</h2>${h}</section>`;
+const inp=(id,ph,num=1)=>`<input id="${id}" placeholder="${ph}" aria-label="${ph}" ${num?'inputmode="decimal"':''}>`;
+const chips=(a,on,fn)=>`<div class="chips">${a.map(([v,l])=>`<button class="${v==on?'on':''}" onclick="${fn}('${v}')">${l}</button>`).join('')}</div>`;
+const sheet=h=>{const s=document.getElementById('sheet');s.innerHTML=h?`<div>${h}<button class="ghost" onclick="sheet()">${Z('Cerrar','Fermer','Close')}</button></div>`:'';s.hidden=!h};
+const ring=(v,max,col,txt,l)=>`<div><div class="ring" style="background:conic-gradient(${col} ${Math.min(100,v/Math.max(1,max)*100)}%,#e6cfb2 0)"><i>${txt}</i></div><small>${l}</small></div>`;
+const weekdayInitials=(mondayFirst=true)=>{const start=mondayFirst?1:0;return Array.from({length:7},(_,i)=>{const d=new Date(2024,0,7+((i+start)%7));return new Intl.DateTimeFormat(locale(),{weekday:'short'}).format(d).replace(/\.$/,'').slice(0,1).toUpperCase()})};
+const plain=s=>String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');
+
+function showToast(msg,undo=false){
+  let el=document.getElementById('toast');
+  if(!el){el=document.createElement('div');el.id='toast';document.body.appendChild(el)}
+  el.innerHTML=`<span>${msg}</span>${undo?`<button onclick="undoDeletedActivity()">${Z('Deshacer','Annuler','Undo')}</button>`:''}`;
+  el.style.display='flex';
+  clearTimeout(window._tt);
+  window._tt=setTimeout(()=>{el.style.display='none'},6000);
+}
+
+/* ================= 50+ DEPORTES CON MET REALISTA ================= */
+const SPORTS = [
+  ['Fútbol','⚽',8.0],['Fútbol sala','⚽',8.5],['Baloncesto','🏀',7.5],['Pádel','🎾',7.0],['Tenis','🎾',7.3],
+  ['Natación','🏊',8.0],['Ciclismo carretera','🚴',8.5],['Ciclismo montaña (MTB)','🚵',8.5],['Bici estática','🚴',6.8],
+  ['Boxeo','🥊',9.0],['Kickboxing / Muay Thai','🥊',9.5],['MMA','🥋',9.0],['Judo','🥋',9.5],['BJJ / Jiu-Jitsu','🥋',8.5],
+  ['Karate / Taekwondo','🥋',8.0],['Voleibol','🏐',4.5],['Voley playa','🏐',8.0],['Balonmano','🤾',8.5],
+  ['Rugby','🏉',9.0],['Fútbol americano','🏈',8.0],['Béisbol / Sóftbol','⚾',5.0],['Hockey hielo','🏒',8.0],
+  ['Hockey hierba','🏑',7.8],['Bádminton','🏸',5.5],['Squash','🎾',10.0],['Tenis de mesa (Ping-Pong)','🏓',4.0],
+  ['Escalada / Boulder','🧗',8.0],['CrossFit / HIIT','🔥',9.5],['Remo','🚣',7.5],['Kayak / Piragüismo','🛶',5.5],
+  ['Surf','🏄',5.5],['Paddle Surf (SUP)','🏄',6.0],['Vela','⛵',4.0],['Esquí alpino','⛷️',6.5],
+  ['Esquí de fondo','⛷️',9.0],['Snowboard','🏂',6.0],['Patinaje hielo','⛸️',6.5],['Patinaje ruedas / Roller','🛼',7.0],
+  ['Skateboard','🛹',5.0],['Senderismo / Trekking','🥾',6.0],['Trail Running','🏔️',9.5],['Marcha rápida / Caminar','🚶',3.8],
+  ['Golf (caminando)','⛳',4.3],['Yoga','🧘',3.0],['Pilates','🧘',3.5],['Estiramientos / Movilidad','🤸',2.5],
+  ['Baile / Zumba','💃',6.5],['Atletismo (Velocidad/Saltos)','🏃',8.5],['Triatlón (Transición)','🏅',9.0],
+  ['Waterpolo','🤽',10.0],['Halterofilia','🏋️',6.0],['Salto a la comba','⚡',10.5],['Parkour','🤸',8.0],
+  ['Equitación','🐎',5.5],['Esgrima','🤺',6.0],['Curling','🥌',4.0],['Otro deporte','🏅',6.0]
+];
+
+/* ================= FRASES ADAPTADAS AL "POR QUÉ" Y DEPORTE ================= */
+const QUOTES_BY_WHY = {
+  sport: [
+    'Entrena hoy como si mañana tuvieras la final.',
+    'Tu deporte se gana en los entrenos que nadie ve.',
+    'Fuerza, ritmo y cabeza fría. Un 1% mejor cada día.',
+    'El talento abre la puerta, la disciplina te mantiene dentro.'
+  ],
+  health: [
+    'Moverte hoy es energía y salud para mañana.',
+    'No busques perfección, busca constancia.',
+    'Tu cuerpo te agradecerá cada sesión.',
+    'Un paso hoy vale más que el plan perfecto que no empiezas.'
+  ],
+  aesthetics: [
+    'La disciplina de hoy es la confianza de mañana.',
+    'Construye hábitos que te hagan sentir orgulloso.',
+    'Constancia > motivación. Ve incluso cuando no apetezca.',
+    'Cada repetición cuenta. No negocies contigo mismo.'
+  ],
+  discipline: [
+    'La motivación va y viene; la disciplina siempre responde.',
+    'Haz lo que dijiste que ibas a hacer, sobre todo sin ganas.',
+    'Un 1% mejor cada día. Los decimales también cuentan.',
+    'El descanso también entrena. Saltarse el compromiso, no.'
+  ]
+};
+function getQuote(){
+  const pool = QUOTES_BY_WHY[S.p.why] || QUOTES_BY_WHY.discipline;
+  return pool[new Date().getDate() % pool.length];
+}
+function splash(){
+  if(!S.ok) return;
+  const d=document.getElementById('splash');
+  const sp = SPORTS.find(s=>s[0]===S.p.mainSport);
+  d.innerHTML=`<div><span>${sp?sp[1]:'⚡'}</span><h1>ROAD TO GREATNESS</h1><p>${esc(getQuote())}</p></div>`;
+  d.hidden=false;
+  d.onclick=()=>d.hidden=true;
+  setTimeout(()=>d.hidden=true,2000);
+}
+
+/* ================= CÁLCULO CALÓRICO SEGÚN PERFIL ================= */
+function calc(x){
+  const w=peso(), bmr=10*w+6.25*S.p.alt-5*S.p.edad+5;
+  const km=(x.run||[]).reduce((a,r)=>a+(r.km||0),0);
+  const actBurn=(S.act||[]).filter(a=>S.d[a.date]===x).reduce((s,a)=>s+(a.kcal||0),0);
+  let burn=Math.round(bmr*1.2+Math.max(0,(x.pasos||0)-km*900)*w*.0005+actBurn+(S.adj||0));
+  const eat=(x.food||[]).reduce((a,f)=>a+(f.kcal||0),0);
+  const prot=(x.food||[]).reduce((a,f)=>a+(f.prot||0),0);
+  const def = S.p.goal==='gain' ? -300 : S.p.goal==='fatloss' ? 500 : S.p.goal==='define' ? 300 : 0;
+  const goal=Math.max(1500, burn - def);
+  const pg=Math.round(w*(S.p.goal==='gain'||S.p.goal==='define'?1.9:1.6));
+  return{burn,eat,prot,goal,left:goal-eat,km,pg,def};
+}
+
+/* ================= ONBOARDING SLIDES ================= */
+let obStep=0;
+let obTmp={
+  lang: S.p.lang||'es', nombre:S.p.nombre||'', edad:S.p.edad||20, alt:S.p.alt||175, peso:S.p.peso||75, meta:S.p.meta||70,
+  dias:S.p.dias||4, bodyType:'normal', goal:'fatloss', experience:'beginner', why:'discipline', mainSport:'Ninguno',
+  modules:{nutrition:true, run:true, gym:true, calis:true, cardio:true, sport:true}
+};
+function obRender(){
+  topEl.hidden=true; navEl.hidden=true; heroEl.innerHTML='';
+  const steps=5;
+  const dots=`<div class="ob-progress">${Array.from({length:steps},(_,i)=>`<i class="${i<=obStep?'on':''}"></i>`).join('')}</div>`;
+  let body='';
+  if(obStep===0){
+    body=`<h1>Road to Greatness</h1><p class="m">Empecemos configurando tu base en 1 minuto.</p>
+      <label>Idioma<select id="ob_lang" onchange="obTmp.lang=this.value;S.p.lang=this.value;obRender()">
+        <option value="es" ${obTmp.lang==='es'?'selected':''}>Español</option>
+        <option value="fr" ${obTmp.lang==='fr'?'selected':''}>Français</option>
+        <option value="en" ${obTmp.lang==='en'?'selected':''}>English</option>
+      </select></label>
+      <label>¿Cómo te llamas?<input id="ob_nom" value="${esc(obTmp.nombre)}" placeholder="Tu nombre"></label>
+      <div class="grid">
+        <label>Edad<input id="ob_edad" inputmode="numeric" value="${obTmp.edad}"></label>
+        <label>Altura (cm)<input id="ob_alt" inputmode="decimal" value="${obTmp.alt}"></label>
+        <label>Peso actual (kg)<input id="ob_peso" inputmode="decimal" value="${obTmp.peso}"></label>
+        <label>Peso objetivo (kg)<input id="ob_meta" inputmode="decimal" value="${obTmp.meta}"></label>
+      </div>`;
+  } else if(obStep===1){
+    body=`<h1>Tu físico y objetivo</h1><p class="m">90 kg midiendo 1,90 no es lo mismo si es músculo o grasa. Esto adapta tu plan.</p>
+      <h2>¿Cómo describirías tu cuerpo hoy?</h2>
+      ${[['lean','🪶','Delgado / Me cuesta ganar peso'],['normal','⚖️','Normal / Complexión media'],['muscular','💪','Fuerte / Buena base muscular'],['fat','🔥','Con grasa extra que quiero bajar']].map(([k,i,l])=>
+        `<button class="ob-opt ${obTmp.bodyType===k?'on':''}" onclick="obTmp.bodyType='${k}';obRender()"><span>${i}</span>${l}</button>`).join('')}
+      <h2 style="margin-top:12px">¿Cuál es tu objetivo principal?</h2>
+      ${[['fatloss','📉','Perder peso y grasa'],['define','✨','Definir músculo (recomposición)'],['gain','📈','Ganar masa muscular'],['fit','⚡','Estar en forma y rendir mejor']].map(([k,i,l])=>
+        `<button class="ob-opt ${obTmp.goal===k?'on':''}" onclick="obTmp.goal='${k}';obRender()"><span>${i}</span>${l}</button>`).join('')}`;
+  } else if(obStep===2){
+    body=`<h1>Tu experiencia</h1><p class="m">Para saber si empezar tranquilo y subir poco a poco, o ir fuerte desde el día 1.</p>
+      ${[['beginner','🌱','Principiante (hace tiempo que no entreno o es mi primera vez)'],['intermediate','🔥','Intermedio (entreno 2-3 veces por semana)'],['advanced','🏆','Avanzado (entreno regularmente y aguanto sesiones duras)']].map(([k,i,l])=>
+        `<button class="ob-opt ${obTmp.experience===k?'on':''}" onclick="obTmp.experience='${k}';obRender()"><span>${i}</span>${l}</button>`).join('')}
+      <label style="margin-top:12px">¿Cuántos días a la semana quieres entrenar?
+        <select id="ob_dias" onchange="obTmp.dias=+this.value">${[2,3,4,5,6].map(n=>`<option value="${n}" ${obTmp.dias===n?'selected':''}>${n} días</option>`).join('')}</select>
+      </label>`;
+  } else if(obStep===3){
+    body=`<h1>¿Qué quieres activar?</h1><p class="m">Solo verás las funciones que realmente uses. Luego podrás cambiarlo en Ajustes.</p>
+      ${[['nutrition','🍽️','Nutrición y conteo de calorías'],['run','🏃','Correr (GPS y manual)'],['gym','🏋️','Gimnasio (pesas y máquinas)'],['calis','🤸','Calistenia (peso corporal)'],['cardio','⚡','Entrenamiento de Cardio'],['sport','🏅','Otros deportes (+50)']].map(([k,i,l])=>
+        `<label class="equipment-option ${obTmp.modules[k]?'on':''}" style="margin:6px 0"><input type="checkbox" ${obTmp.modules[k]?'checked':''} onchange="obTmp.modules['${k}']=this.checked;obRender()"><span>${i} ${l}</span></label>`).join('')}`;
+  } else if(obStep===4){
+    body=`<h1>Tu "por qué"</h1><p class="m">La interfaz y la motivación se adaptan a tu motivo.</p>
+      ${[['sport','🏆','Mejorar en mi deporte'],['health','❤️','Salud y sentirme mejor'],['aesthetics','✨','Estética y confianza personal'],['discipline','🔥','Disciplina y superación']].map(([k,i,l])=>
+        `<button class="ob-opt ${obTmp.why===k?'on':''}" onclick="obTmp.why='${k}';obRender()"><span>${i}</span>${l}</button>`).join('')}
+      <label style="margin-top:12px">¿Practicas algún deporte principal?
+        <select id="ob_sport" onchange="obTmp.mainSport=this.value">
+          <option value="Ninguno" ${obTmp.mainSport==='Ninguno'?'selected':''}>Ninguno en concreto / Fitness general</option>
+          ${SPORTS.map(s=>`<option value="${esc(s[0])}" ${obTmp.mainSport===s[0]?'selected':''}>${s[1]} ${esc(s[0])}</option>`).join('')}
+        </select>
+      </label>`;
+  }
+  appEl.innerHTML=`<div class="ob-wrap"><div>${dots}<div class="ob-card">${body}</div></div>
+    <div class="ob-nav">
+      ${obStep>0?`<button class="ghost" onclick="obStep--;obRender()">← Atrás</button>`:''}
+      <button onclick="obNext()">${obStep===steps-1?'¡Empezar mi plan!':'Siguiente →'}</button>
+    </div></div>`;
+}
+function obNext(){
+  if(obStep===0){
+    obTmp.nombre=val('ob_nom')||'Atleta';
+    obTmp.edad=num('ob_edad')||20; obTmp.alt=num('ob_alt')||175;
+    obTmp.peso=num('ob_peso')||75; obTmp.meta=num('ob_meta')||obTmp.peso;
+  }
+  if(obStep<4){obStep++;obRender();return}
+  Object.assign(S.p,{
+    lang:obTmp.lang, nombre:obTmp.nombre, edad:obTmp.edad, alt:obTmp.alt, peso:obTmp.peso, meta:obTmp.meta,
+    dias:obTmp.dias, bodyType:obTmp.bodyType, goal:obTmp.goal, experience:obTmp.experience,
+    why:obTmp.why, mainSport:obTmp.mainSport, modules:{...obTmp.modules}
+  });
+  S.p.def = S.p.goal==='gain'?-300:S.p.goal==='fatloss'?500:S.p.goal==='define'?300:0;
+  day(key()).peso=obTmp.peso;
+  S.ok=1; S.tut=1; save(); render(); splash();
+}
+
+/* ================= PLAN SEMANAL ADAPTADO ================= */
+function week(n){
+  const m=S.p.modules, out=[];
+  const lv = S.p.experience==='beginner'?1:S.p.experience==='advanced'?3:2;
+  const dur = S.p.experience==='beginner'?30:S.p.experience==='advanced'?55:45;
+  const pool=[];
+  if(m.gym) pool.push({t:`Gimnasio · ${dur} min`,why:S.p.experience==='beginner'?'Empieza ligero, cuida la técnica.':'Sesión de fuerza progresiva.',kind:'Gimnasio',g:'Completo',dur,lv,i:'🏋️'});
+  if(m.calis) pool.push({t:`Calistenia · ${dur} min`,why:'Control corporal y fuerza funcional.',kind:'Calistenia',g:'Completo',dur,lv,i:'🤸'});
+  if(m.cardio) pool.push({t:`Cardio · ${S.p.experience==='beginner'?20:35} min`,why:'Sube pulsaciones y mejora tu resistencia.',kind:'Cardio',g:'Cardio',dur:S.p.experience==='beginner'?20:35,lv,i:'⚡'});
+  if(m.run) pool.push({t:`Carrera · ${S.p.experience==='beginner'?25:40} min`,why:'Base aeróbica a ritmo cómodo.',kind:'Carrera',i:'🏃'});
+  if(!pool.length) pool.push({t:'Actividad libre',why:'Elige tu deporte o registra tus pasos.',kind:'Otro deporte',i:'🏅'});
+  for(let i=0;i<n;i++){
+    const k=addDays(key(),i), doneToday=S.act.some(a=>a.date===k);
+    if(doneToday && i===0) out.push({date:k,t:'Hecho por hoy ✅',why:'Buen trabajo. Descansa e hidrátate.',i:'✅'});
+    else {
+      const pick = pool[i % pool.length];
+      out.push({date:k,...pick});
+    }
+  }
+  return out;
+}
+
+/* ================= NIVELES, XP Y ACTIVIDADES ================= */
+const RANK=['Noob','Principiante','Constante','Dedicado','Atleta','Élite','Referente','Leyenda'];
+const ICON={Carrera:'🏃',Gimnasio:'🏋️',Calistenia:'🤸',Cardio:'⚡','Otro deporte':'🏅',Pasos:'👟'};
+const MET={Gimnasio:5,Calistenia:5.5,Cardio:8.5};
+const xp=()=>(S.act||[]).reduce((s,a)=>s+(a.xp||0),0);
+const need=l=>50*l*(l-1);
+function level(){const t=xp();let l=1;while(t>=need(l+1))l++;return{t,l,r:RANK[Math.min(RANK.length-1,Math.floor((l-1)/2))]}}
+function streak(){let n=0;const t=new Date();if(!S.act.some(a=>a.date===key(t)))t.setDate(t.getDate()-1);while(S.act.some(a=>a.date===key(t))){n++;t.setDate(t.getDate()-1)}return n}
+function addAct(a){
+  a.date=a.date0||key(); delete a.date0;
+  a.xp=Math.round(Math.min(a.min||30,120)*(.4+(a.dif||3)*.2));
+  a.id=a.id0||Date.now(); delete a.id0;
+  S.act.push(a); draft=null; kind=''; tab='Inicio'; save(); render();
+  showToast(`+${a.xp} XP · ${a.kcal} kcal estimadas`);
+}
+function delAct(id){
+  const idx=S.act.findIndex(o=>String(o.id)===String(id));
+  if(idx<0)return;
+  window._lastDel=S.act.splice(idx,1)[0];
+  save(); render(); showToast('Actividad eliminada',true);
+}
+function undoDeletedActivity(){
+  if(!window._lastDel)return;
+  S.act.push(window._lastDel); window._lastDel=null;
+  save(); render();
+}
+
+/* ================= EJERCICIOS: GYM, CALISTENIA Y CARDIO ================= */
+const EX={
+  Pecho:[['Press banca',.45,8],['Press inclinado mancuernas',.16,10],['Aperturas',.1,12],['Fondos en paralelas',0,8],['Flexiones',0,15]],
+  Espalda:[['Dominadas',0,6],['Remo con barra',.4,8],['Jalón al pecho',.45,10],['Remo en polea',.4,10],['Face pull',.15,15]],
+  Pierna:[['Sentadilla',.6,8],['Peso muerto rumano',.55,8],['Prensa',1,10],['Zancadas con mancuernas',.12,10],['Elevación de gemelos',.5,15]],
+  Hombro:[['Press militar',.3,8],['Elevaciones laterales',.07,12],['Pájaros',.06,15],['Press Arnold',.12,10]],
+  Abdomen:[['Plancha (segundos)',0,45],['Elevación de piernas',0,12],['Crunch en polea',.3,15],['Rueda abdominal',0,10]],
+  Completo:[['Sentadilla',.6,8],['Press banca',.45,8],['Remo con barra',.4,8],['Press militar',.3,8],['Plancha (segundos)',0,45]]
+};
+const CAL={
+  Completo:['Flexiones','Dominadas','Sentadillas','Zancadas con mancuernas','Plancha (segundos)'],
+  Superior:['Flexiones','Dominadas','Fondos en paralelas'],
+  Pierna:['Sentadillas','Zancadas con mancuernas','Elevación de gemelos'],
+  Core:['Plancha (segundos)','Elevación de piernas','Rueda abdominal']
+};
+const CARDIO=[
+  ['Salto a la comba', 'Brazos pegados al cuerpo, gira con las muñecas, saltos bajos y rápidos.'],
+  ['Burpees', 'Baja a plancha, flexión opcional, recoge piernas y salta explosivo.'],
+  ['Jumping Jacks', 'Abre piernas y brazos a la vez manteniendo ritmo constante.'],
+  ['Mountain Climbers', 'Posición de plancha alta, lleva las rodillas al pecho alternando rápido.'],
+  ['High Knees (Rodillas arriba)', 'Corre en el sitio subiendo rodillas a la altura de la cadera.'],
+  ['Sprints en el sitio', 'Máxima velocidad durante 20-30 segundos, descansa y repite.'],
+  ['Box Jumps (Saltos al cajón)', 'Flexiona cadera y salta cayendo suave con todo el pie.'],
+  ['Remo ergómetro', 'Empuja con piernas primero, luego inclina torso y tira con brazos.'],
+  ['Bici estática (HIIT)', 'Alterna 30s fuerte con 30s suave manteniendo la cadera estable.'],
+  ['Elíptica', 'Ritmo fluido, espalda recta y empuja también con los brazos.'],
+  ['Kettlebell Swings', 'Bisagra de cadera explosiva, no uses los hombros para subirla.'],
+  ['Battle Ropes (Cuerdas)', 'Media sentadilla, abdomen firme y ondas alternas rápidas.']
+];
+function help(n){
+  const cardioInfo = CARDIO.find(c=>c[0]===n);
+  const tip = cardioInfo ? cardioInfo[1] : 'Mantén la espalda recta, controla la bajada y respira de forma constante.';
+  sheet(`<h2>${esc(n)}</h2><p>${esc(tip)}</p><a href="https://www.youtube.com/results?search_query=${encodeURIComponent('técnica correcta '+n)}" target="_blank" rel="noopener" style="color:var(--sea);font-weight:700">▶ Ver la técnica en vídeo</a>`);
+}
+
+/* ================= PESTAÑAS ================= */
+let tab='Inicio', kind='', draft=null, W={g:'Completo',dur:45,lv:2}, sportQ='', selSport='Fútbol', q='', cat='Básicos';
+
+function navItems(){
+  const items=[['Inicio','M3 11l9-8 9 8v10h-6v-6H9v6H3z'],['Progreso','M3 3v18h18M7 15l4-5 3 3 6-7'],['Registrar','M12 8v8M8 12h8M12 2a10 10 0 100 20 10 10 0 000-20z']];
+  if(S.p.modules.nutrition) items.push(['Comida','M6 3v7a2 2 0 004 0V3M8 12v9M17 3c-3 2-3 9 0 10v8']);
+  items.push(['Cuenta','M12 12a4 4 0 100-8 4 4 0 000 8zM4 21c1-8 15-8 16 0']);
+  return items;
+}
+
+function homeTab(){
+  const x=day(key()), c=calc(x), p=week(1)[0], wAct=S.act.filter(a=>daysSince(a.date)<7);
+  const lost=S.p.peso-peso(), prog=Math.max(0,Math.min(100,Math.abs(lost)/Math.max(1,Math.abs(S.p.peso-S.p.meta))*100));
+  const rings = S.p.modules.nutrition
+    ? `<div class="rings">${ring(c.eat,c.goal,'var(--sea)',c.left,'kcal libres')}${ring(c.prot,c.pg,'var(--sun)',c.prot,'g prot.')}${ring(wAct.length,S.p.dias,'var(--ok)',wAct.length+'/'+S.p.dias,'sesiones')}</div>`
+    : `<div class="rings">${ring(wAct.length,S.p.dias,'var(--sea)',wAct.length+'/'+S.p.dias,'sesiones 7d')}${ring(streak(),7,'var(--ok)',streak(),'racha días')}</div>`;
+  return `<div class="head"><div><small>${esc(getQuote())}</small><h1>${esc(S.p.nombre)}</h1></div><div style="text-align:right"><b>🔥 ${streak()} días</b><br><small>Nivel ${level().l}</small></div></div>`
+    +box('Hoy te toca',`<h1 style="padding:0">${p.i} ${esc(p.t)}</h1><p class="m">${esc(p.why)}</p>${p.kind?`<button onclick="kind='${p.kind}';tab='Registrar';render()">Empezar</button>`:''}`)
+    +box('Resumen de hoy',rings+`<div class="grid" style="margin-top:12px"><button onclick="go('Registrar')">+ Actividad</button>${S.p.modules.nutrition?`<button class="ghost" onclick="go('Comida')">+ Comida</button>`:`<button class="ghost" onclick="go('Progreso')">Ver progreso</button>`}</div>`)
+    +box('Tu objetivo',`<div class="stats"><div><small>Peso</small><b>${peso()} kg</b></div><div><small>Meta</small><b>${S.p.meta} kg</b></div><div><small>Días/sem</small><b>${S.p.dias}</b></div></div><div class="bar"><i style="width:${prog}%"></i></div>`)
+    +box('Últimas actividades',S.act.slice(-5).reverse().map(a=>`<div class="row"><span>${ICON[a.type]||'🏅'} <b>${esc(a.sport||a.type)}</b><br><small>${a.date} · ${a.min} min · ${a.kcal} kcal</small></span><button class="activity-delete" onclick="delAct(${a.id})">✕</button></div>`).join('')||'<p class="m">Tu primera sesión aparecerá aquí.</p>');
+}
+
+function regTab(){
+  const m=S.p.modules, back=`<button class="sm ghost" style="margin:0 16px 8px" onclick="kind='';draft=null;render()">← Volver</button>`;
+  if(!kind){
+    const tiles=[];
+    if(m.run) tiles.push(['Carrera','🏃','GPS o manual']);
+    if(m.gym) tiles.push(['Gimnasio','🏋️','Fuerza y pesas']);
+    if(m.calis) tiles.push(['Calistenia','🤸','Con tu peso']);
+    if(m.cardio) tiles.push(['Cardio','⚡','Con tutoriales']);
+    if(m.sport) tiles.push(['Otro deporte','🏅','+50 deportes']);
+    tiles.push(['Pasos','👟','Total del día']);
+    return `<h1>Registrar</h1>`+box('¿Qué vas a hacer?',`<div class="grid">${tiles.map(([n,i,d])=>`<button class="tile" onclick="kind='${n}';render()"><span>${i}</span><b>${n}</b><small>${d}</small></button>`).join('')}</div>`);
+  }
+  if(kind==='Otro deporte'){
+    const filtered=SPORTS.filter(s=>plain(s[0]).includes(plain(sportQ)));
+    return `<h1>Otro deporte</h1>`+back+box('Elige deporte (estimación por tiempo)',
+      `<input placeholder="🔍 Buscar entre +50 deportes…" value="${esc(sportQ)}" oninput="sportQ=this.value;render()">
+      <div class="sport-list">${filtered.map(s=>`<button class="sport-item ${selSport===s[0]?'on':''}" onclick="selSport='${esc(s[0])}';render()"><span>${s[1]} ${esc(s[0])}</span><small>${Math.round(s[2]*peso())} kcal/h</small></button>`).join('')}</div>
+      <div style="margin-top:12px"><b>Seleccionado: ${esc(selSport)}</b>${inp('sp_min','Duración en minutos')}<button onclick="saveSport()">Guardar actividad</button></div>`);
+  }
+  if(kind==='Cardio'){
+    return `<h1>Cardio</h1>`+back+box('Ejercicios de cardio (pulsa ? para tutorial)',
+      CARDIO.map(c=>`<div class="row"><span>⚡ <b>${esc(c[0])}</b></span><button class="ghost" onclick="help('${esc(c[0])}')">?</button></div>`).join(''))
+      +box('Registrar sesión de cardio',inp('c_min','Duración (min)')+`<select id="c_dif"><option value="2">Suave</option><option value="3" selected>Media</option><option value="4">Dura</option></select><button onclick="saveSimple('Cardio','c_min','c_dif')">Guardar cardio</button>`);
+  }
+  if(kind==='Pasos'){
+    return `<h1>Pasos</h1>`+back+box('Pasos de hoy',`<b class="num">${day(key()).pasos||0}</b>`+inp('pasos','Total de pasos')+`<button onclick="day(key()).pasos=num('pasos');save();go('Inicio')">Guardar</button>`);
+  }
+  if(kind==='Gimnasio'||kind==='Calistenia'){
+    if(draft){
+      return `<h1>${kind}</h1>`+back+box(W.g+' · '+W.dur+' min',draft.map((e,i)=>`<div class="row"><b>${esc(e.e)}</b><button class="ghost" onclick="help('${esc(e.e)}')">?</button></div><div class="grid" style="grid-template-columns:1fr 1fr 1fr"><label><small>Kg</small><input value="${e.kg}" oninput="draft[${i}].kg=+this.value||0"></label><label><small>Reps</small><input value="${e.rp}" oninput="draft[${i}].rp=+this.value||0"></label><label><small>Series</small><input value="${e.se}" oninput="draft[${i}].se=+this.value||0"></label></div>`).join('')+`<button onclick="addAct({type:'${kind}',min:W.dur,dif:W.lv+1,kcal:Math.round(MET['${kind}']*peso()*W.dur/60)})">Guardar sesión</button>`);
+    }
+    const groups=kind==='Gimnasio'?Object.keys(EX):Object.keys(CAL);
+    if(!groups.includes(W.g)) W.g=groups[0];
+    return `<h1>${kind}</h1>`+back+box('Configura tu sesión',chips(groups.map(g=>[g,g]),W.g,'setG')+chips([20,30,45,60,75].map(d=>[d,d+' min']),W.dur,'setDur')+`<button onclick="startWorkout()">Crear rutina</button>`);
+  }
+  return `<h1>Carrera</h1>`+back+box('Registrar carrera',inp('km','Distancia (km)')+inp('r_min','Duración (min)')+`<button onclick="saveRun()">Guardar carrera</button>`);
+}
+function setG(v){W.g=v;render()} function setDur(v){W.dur=+v;render()}
+function startWorkout(){
+  const pool = kind==='Gimnasio'?EX[W.g]:CAL[W.g].map(n=>[n,0,12]);
+  const mult = S.p.experience==='beginner'?0.75:S.p.experience==='advanced'?1.15:1;
+  draft = pool.slice(0,Math.max(3,Math.round(W.dur/10))).map(([e,f,rp])=>({e,kg:f?Math.round(peso()*f*mult/2.5)*2.5:0,rp,se:S.p.experience==='beginner'?2:3}));
+  render();
+}
+function saveSport(){
+  const min=num('sp_min'); if(!min) return alert('Pon la duración en minutos');
+  const sp=SPORTS.find(s=>s[0]===selSport)||['Otro deporte','🏅',6];
+  addAct({type:'Otro deporte',sport:sp[0],min,dif:3,kcal:Math.round(sp[2]*peso()*min/60)});
+}
+function saveSimple(type,minId,difId){
+  const min=num(minId); if(!min) return alert('Pon la duración');
+  const dif=+(document.getElementById(difId)?.value||3);
+  addAct({type,min,dif,kcal:Math.round((MET[type]||7)*peso()*min/60)});
+}
+function saveRun(){
+  const km=num('km'), min=num('r_min'); if(!km||!min) return alert('Completa distancia y tiempo');
+  day(key()).run.push({km,min});
+  addAct({type:'Carrera',km,min,dif:3,kcal:Math.round(km*peso())});
+}
+
+/* ================= COMIDA SIMPLIFICADA ================= */
+const FOODS_DB=[['Pechuga de pollo',165,31],['Arroz cocido',130,2.7],['Pasta cocida',157,5.8],['Huevo',143,12.6],['Avena',375,13],['Plátano',89,1.1],['Salmón',208,20],['Atún al natural',110,25],['Yogur griego',120,4],['Pan integral',245,11],['Ternera magra',170,26],['Tortilla de patatas',180,6],['Lentejas cocidas',116,9],['Aguacate',160,2],['Batido proteína',390,78]];
+function foodTab(){
+  const x=day(key()), c=calc(x);
+  return `<h1>Comida</h1>`+box('Hoy',`<b class="num">${c.left}</b><small>kcal libres de ${c.goal} · ${c.prot}/${c.pg} g proteína</small>`)
+    +box('Añadir alimento',`<input id="fn" placeholder="Nombre del alimento"><div class="grid"><input id="fk" inputmode="decimal" placeholder="kcal"><input id="fp" inputmode="decimal" placeholder="Proteína (g)"></div><button onclick="addFoodManual()">Añadir</button>`+FOODS_DB.map(f=>`<div class="row"><span>${f[0]} <small>(${f[1]} kcal / ${f[2]}g P)</small></span><button class="sm" onclick="day(key()).food.push({n:'${f[0]}',kcal:${f[1]},prot:${f[2]}});save();render()">+</button></div>`).join(''))
+    +box('Diario de hoy',x.food.map((f,i)=>`<div class="row"><span>${esc(f.n)}<br><small>${f.kcal} kcal · ${f.prot}g P</small></span><button class="activity-delete" onclick="day(key()).food.splice(${i},1);save();render()">✕</button></div>`).join('')||'<p class="m">Sin comidas registradas.</p>');
+}
+function addFoodManual(){
+  const n=val('fn'), kcal=num('fk'), prot=num('fp'); if(!n||!kcal) return alert('Pon nombre y calorías');
+  day(key()).food.push({n,kcal,prot}); save(); render();
+}
+
+/* ================= PROGRESO Y CUENTA (MÓDULOS EN AJUSTES) ================= */
+function progressTab(){
+  const ks=Object.keys(S.d).filter(k=>S.d[k].peso).sort();
+  return `<h1>Progreso</h1>`
+    +box('Registrar peso',inp('pw','Peso actual (kg)')+`<button onclick="if(num('pw')){day(key()).peso=num('pw');save();render()}">Guardar peso</button><p class="m">Último peso: ${peso()} kg · Meta: ${S.p.meta} kg</p>`)
+    +box('Historial de entrenos',`<p>${S.act.length} sesiones totales · ${S.act.reduce((s,a)=>s+(a.min||0),0)} minutos acumulados</p>`);
+}
+function toggleMod(k,v){
+  S.p.modules[k]=v; save();
+  if(tab==='Comida'&&k==='nutrition'&&!v) tab='Inicio';
+  render();
+}
+function accountTab(){
+  const m=S.p.modules, v=level();
+  return `<h1>Cuenta</h1><div class="hero"><b>Nivel ${v.l}: ${v.r}</b><div class="bar"><i style="width:${(v.t-need(v.l))/Math.max(1,need(v.l+1)-need(v.l))*100}%"></i></div>${v.t} XP totales</div>`
+    +`<section class="settings-wrap"><details open><summary>Ajustes y módulos</summary><div class="settings-inner">
+      ${box('Módulos de la app (activar/desactivar)',
+        [['nutrition','🍽️ Nutrición y calorías'],['run','🏃 Correr'],['gym','🏋️ Gimnasio'],['calis','🤸 Calistenia'],['cardio','⚡ Cardio'],['sport','🏅 Otros deportes (+50)']].map(([k,l])=>
+          `<div class="toggle-row"><span>${l}</span><input type="checkbox" ${m[k]?'checked':''} onchange="toggleMod('${k}',this.checked)"></div>`).join(''))}
+      ${box('Perfil y objetivo',
+        `<label>Idioma<select onchange="S.p.lang=this.value;save();render()"><option value="es" ${S.p.lang==='es'?'selected':''}>Español</option><option value="fr" ${S.p.lang==='fr'?'selected':''}>Français</option><option value="en" ${S.p.lang==='en'?'selected':''}>English</option></select></label>
+        <button class="ghost" onclick="if(confirm('¿Volver a hacer el cuestionario inicial?')){S.ok=0;obStep=0;save();render()}">Rehacer cuestionario inicial</button>`)}
+    </div></details></section>`;
+}
+
+function go(t){tab=t;kind='';draft=null;render();scrollTo(0,0)}
+function render(){
+  if(!S.ok){obRender();return}
+  topEl.hidden=false; navEl.hidden=false;
+  topEl.innerHTML=`<span><i></i>Road to Greatness</span><button class="sm ghost" onclick="go('Cuenta')">Nivel ${level().l}</button>`;
+  if(tab==='Inicio') appEl.innerHTML=homeTab();
+  else if(tab==='Progreso') appEl.innerHTML=progressTab();
+  else if(tab==='Registrar') appEl.innerHTML=regTab();
+  else if(tab==='Comida'&&S.p.modules.nutrition) appEl.innerHTML=foodTab();
+  else if(tab==='Cuenta') appEl.innerHTML=accountTab();
+  else {tab='Inicio';appEl.innerHTML=homeTab()}
+  navEl.innerHTML=navItems().map(([n,d])=>`<button class="${n===tab?'on':''}" onclick="go('${n}')"><svg viewBox="0 0 24 24"><path d="${d}"/></svg><br>${n}</button>`).join('');
+}
+render();
+if('serviceWorker'in navigator) navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
